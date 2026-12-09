@@ -144,49 +144,57 @@
   const yes = $("#btn-yes");
   const no = $("#btn-no");
   let tries = 0;
-  let surrendered = false;
 
+  // «Нет» нельзя нажать: на любое касание/наведение/клик кнопка убегает.
+  let lastDodge = 0;
   function dodge(e) {
-    if (surrendered) return;
-    if (e) e.preventDefault();
+    if (e) { e.preventDefault(); e.stopPropagation(); }
+    const now = Date.now();
+    if (now - lastDodge < 200) return; // одно касание = один прыжок
+    lastDodge = now;
     tries++;
-    yes.style.transform = `scale(${Math.min(1 + tries * 0.18, 2.4)})`;
-    if (tries >= C.no_texts.length) {
-      surrendered = true;
-      no.textContent = "Ладно, да 🙈";
-      no.classList.remove("loose");
-      no.style.left = no.style.top = "";
-      return;
-    }
-    no.textContent = C.no_texts[tries];
+    yes.style.transform = `scale(${Math.min(1 + tries * 0.12, 1.9)})`;
+    no.textContent = C.no_texts[tries % C.no_texts.length];
+    placeNo();
+    if (navigator.vibrate) navigator.vibrate(25);
+  }
+  function placeNo() {
+    const vw = document.documentElement.clientWidth;
+    const vh = window.innerHeight;
+    // переносим в body: у сцены есть transform, и fixed внутри неё считается от сцены, а не от экрана
+    if (no.parentElement !== document.body) document.body.appendChild(no);
+    no.classList.add("loose");
     const r = no.getBoundingClientRect();
-    const pad = 16;
     const yesR = yes.getBoundingClientRect();
+    const pad = 16, top = 40;
+    const maxX = Math.max(pad, vw - r.width - pad);
+    const maxY = Math.max(top, vh - r.height - pad);
     let x, y, n = 0;
     do {
-      x = pad + Math.random() * (innerWidth - r.width - pad * 2);
-      y = pad + Math.random() * (innerHeight - r.height - pad * 2);
+      x = pad + Math.random() * (maxX - pad);
+      y = top + Math.random() * (maxY - top);
       n++;
     } while (
-      n < 30 &&
-      x < yesR.right + 10 && x + r.width > yesR.left - 10 &&
-      y < yesR.bottom + 10 && y + r.height > yesR.top - 10
+      n < 40 &&
+      ((x < yesR.right + 16 && x + r.width > yesR.left - 16 &&
+        y < yesR.bottom + 16 && y + r.height > yesR.top - 16) ||
+       Math.hypot(x - r.left, y - r.top) < 120)
     );
-    no.classList.add("loose");
     no.style.left = x + "px";
     no.style.top = y + "px";
   }
+  addEventListener("resize", () => { if (no.classList.contains("loose")) placeNo(); });
   no.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") dodge(); });
-  no.addEventListener("pointerdown", (e) => { if (!surrendered) dodge(e); });
-  no.addEventListener("click", (e) => {
-    if (surrendered) sayYes();
-    else dodge(e);
-  });
+  no.addEventListener("pointerdown", dodge);
+  no.addEventListener("touchstart", dodge, { passive: false });
+  no.addEventListener("click", dodge);
+  no.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") dodge(e); });
   yes.addEventListener("click", sayYes);
 
   function sayYes() {
     no.classList.remove("loose");
     no.style.left = no.style.top = "";
+    $("#answer-zone").appendChild(no);
     rain();
     setTimeout(() => go("s-choose"), reduceMotion ? 0 : 700);
   }
@@ -223,6 +231,13 @@
     $("#t-time").textContent = C.date.time;
     $("#t-what").textContent = what;
     $("#t-note").textContent = C.date.note;
+    if (C.date.iso) {
+      const left = Math.ceil((new Date(C.date.iso + "T00:00:00") - new Date().setHours(0, 0, 0, 0)) / 86400000);
+      const cd = $("#t-countdown");
+      if (left > 0) cd.textContent = `До свидания ${plural(left, "остался", "осталось", "осталось")} ${left} ${plural(left, "день", "дня", "дней")}`;
+      else if (left === 0) cd.textContent = "Свидание уже сегодня!";
+      cd.hidden = left < 0;
+    }
     const msg = `Да! Я пойду с тобой на свидание 🤍\n${C.date.day}, ${C.date.time}\nХочу: ${what}`;
     const t = encodeURIComponent(msg);
     let href;
