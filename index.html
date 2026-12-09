@@ -24,12 +24,12 @@
       <p class="hand big" id="env-title"></p>
       <button class="envelope" id="envelope" aria-label="Открыть письмо">
         <span class="env-back"></span>
-        <span class="env-letter"><span class="hand">для тебя</span></span>
+        <span class="env-letter"><span class="hand" data-t="env_peek"></span></span>
         <span class="env-front"></span>
         <span class="env-flap"></span>
         <span class="env-seal">❤</span>
       </button>
-      <p class="hint">нажми на конверт</p>
+      <p class="hint" data-t="env_hint"></p>
     </section>
 
     <!-- 2. Письмо -->
@@ -58,11 +58,11 @@
 
     <!-- 4. Фото -->
     <section class="scene" id="s-photos" aria-label="Наши фото">
-      <h2 class="hand big">Ты знаешь нас на 100%</h2>
-      <p class="sub">А вот немного нас 🤍</p>
+      <h2 class="hand big" data-t="photos_title"></h2>
+      <p class="sub" data-t="photos_sub"></p>
       <div class="stack" id="stack"></div>
       <p class="stack-count" id="stack-count" aria-live="polite"></p>
-      <button class="btn btn-main" id="to-question" data-go="s-question">У меня к тебе вопрос…</button>
+      <button class="btn btn-main" id="to-question" data-go="s-question" data-t="photos_button"></button>
     </section>
 
     <!-- 5. Главный вопрос -->
@@ -72,6 +72,7 @@
         <img id="q-photo" alt="Мы вдвоём" />
       </figure>
       <h1 class="hand big" id="big-q"></h1>
+      <p class="sub q-sub" data-t="question_sub"></p>
       <div class="answer-zone" id="answer-zone">
         <button class="btn btn-yes" id="btn-yes">Да</button>
         <button class="btn btn-no" id="btn-no">Нет</button>
@@ -80,33 +81,35 @@
 
     <!-- 6. Выбор -->
     <section class="scene" id="s-choose" aria-label="Выбор">
-      <h2 class="hand big">Ураааа! 🥳</h2>
-      <p class="sub">Я знал, что ты согласишься. Выбери, чем займёмся (можно несколько)</p>
+      <h2 class="hand big" data-t="yes_title"></h2>
+      <p class="sub" data-t="yes_sub"></p>
       <div class="activities" id="activities"></div>
-      <button class="btn btn-main" id="to-ticket" disabled>Готово</button>
+      <p class="feedback bad" id="act-feedback" role="status" aria-live="polite"></p>
+      <button class="btn btn-main" id="to-ticket" disabled data-t="choose_button"></button>
     </section>
 
     <!-- 7. Билет -->
     <section class="scene" id="s-ticket" aria-label="Приглашение">
       <div class="ticket" id="ticket">
         <div class="ticket-top">
-          <p class="hand t-title">Приглашение на свидание</p>
+          <p class="hand t-title" data-t="ticket_title"></p>
           <p class="t-names" id="t-names"></p>
         </div>
         <dl class="t-rows">
           <div><dt>Когда</dt><dd id="t-day"></dd></div>
           <div><dt>Во сколько</dt><dd id="t-time"></dd></div>
           <div><dt>Что делаем</dt><dd id="t-what"></dd></div>
+          <div id="t-dress-row"><dt>Дресс-код</dt><dd id="t-dress"></dd></div>
         </dl>
         <p class="t-countdown" id="t-countdown" hidden></p>
         <p class="t-note hand" id="t-note"></p>
         <div class="ticket-stub">
-          <span>Действует на одно свидание</span>
+          <span data-t="ticket_fineprint"></span>
           <span class="stub-heart">♥</span>
         </div>
       </div>
-      <a class="btn btn-main" id="send" target="_blank" rel="noopener">Отправить ответ</a>
-      <p class="hint">или сделай скриншот 📸</p>
+      <a class="btn btn-main" id="send" target="_blank" rel="noopener" data-t="send_button"></a>
+      <p class="hint" data-t="send_hint"></p>
     </section>
 
   </main>

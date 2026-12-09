@@ -17,6 +17,15 @@
     b.addEventListener("click", () => go(b.dataset.go))
   );
 
+  // ---------- тексты из config.texts ----------
+  const T = C.texts || {};
+  const fill = (str) => String(str).replaceAll("{her}", C.her).replaceAll("{him}", C.him);
+  document.querySelectorAll("[data-t]").forEach((el) => {
+    const v = T[el.dataset.t];
+    if (v) el.textContent = fill(v);
+    else if (el.classList.contains("q-sub")) el.hidden = true;
+  });
+
   // ---------- 1. конверт ----------
   document.title = `${C.her}, тебе письмо 💌`;
   $("#env-title").textContent = `${C.her}, тебе письмо`;
@@ -35,7 +44,7 @@
     p.textContent = t;
     $("#letter-body").appendChild(p);
   });
-  $("#letter-sign").textContent = `твой ${C.him}`;
+  $("#letter-sign").textContent = fill(T.sign || "твой {him}");
   if (C.together_since) {
     const start = new Date(C.together_since + "T00:00:00");
     const days = Math.floor((Date.now() - start) / 86400000);
@@ -205,6 +214,7 @@
 
   // ---------- 6. выбор занятия ----------
   const chosen = new Set();
+  let nagIndex = 0;
   C.activities.forEach((a) => {
     const b = document.createElement("button");
     b.className = "chip";
@@ -212,7 +222,19 @@
     b.innerHTML = `<span class="e" aria-hidden="true"></span><span class="l"></span>`;
     b.querySelector(".e").textContent = a.emoji;
     b.querySelector(".l").textContent = a.label;
+    if (a.required) {
+      chosen.add(a.label);
+      b.setAttribute("aria-pressed", "true");
+    }
     b.addEventListener("click", () => {
+      if (a.required) {
+        const nags = a.required_texts || ["Этот пункт обязательный 😏"];
+        const fb = $("#act-feedback");
+        fb.textContent = nags[nagIndex++ % nags.length];
+        b.classList.remove("nope"); b.offsetWidth; b.classList.add("nope");
+        burst(b, 6);
+        return;
+      }
       const on = !chosen.has(a.label);
       on ? chosen.add(a.label) : chosen.delete(a.label);
       b.setAttribute("aria-pressed", String(on));
@@ -221,6 +243,7 @@
     });
     $("#activities").appendChild(b);
   });
+  $("#to-ticket").disabled = chosen.size === 0;
   $("#to-ticket").addEventListener("click", () => {
     fillTicket();
     go("s-ticket");
@@ -242,7 +265,10 @@
       else if (left === 0) cd.textContent = "Свидание уже сегодня!";
       cd.hidden = left < 0;
     }
-    const msg = `Да! Я пойду с тобой на свидание 🤍\n${C.date.day}, ${C.date.time}\nХочу: ${what}`;
+    if (C.date.dress) $("#t-dress").textContent = C.date.dress;
+    else $("#t-dress-row").hidden = true;
+    const msg = fill(T.send_message || "Да! Я пойду с тобой на свидание 🤍") +
+      `\n${C.date.day}, ${C.date.time}\nХочу: ${what}`;
     const t = encodeURIComponent(msg);
     let href;
     if (C.whatsapp) href = `https://wa.me/${C.whatsapp}?text=${t}`;

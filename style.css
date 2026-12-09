@@ -303,6 +303,10 @@ button, .btn { -webkit-user-select: none; user-select: none; -webkit-touch-callo
   touch-action: manipulation;
 }
 .chip .e { font-size: 30px; }
+.chip.nope { animation: shake .4s; }
+#act-feedback { min-height: 1.6em; margin: 14px 0 0; }
+.q-sub { margin: -4px 0 8px; }
+.q-sub[hidden], #t-dress-row[hidden] { display: none !important; }
 .chip[aria-pressed="true"] { background: var(--butter); transform: rotate(-2deg) scale(1.03); box-shadow: 3px 3px 0 var(--ink); }
 
 /* ---------- билет ---------- */
@@ -325,7 +329,7 @@ button, .btn { -webkit-user-select: none; user-select: none; -webkit-touch-callo
 .t-note { font-size: 20px; padding: 6px 22px 0; margin: 0 0 18px; color: var(--cherry); }
 .ticket-stub {
   position: relative;
-  display: flex; justify-content: space-between; align-items: center;
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
   padding: 14px 22px;
   border-top: 2px dashed var(--ink);
   font-size: 13px; font-weight: 700; color: var(--ink-soft);
