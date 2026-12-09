@@ -61,9 +61,15 @@ window.CONFIG = {
 
   // ---------- Фотографии ----------
   photos: [
+    // wide: true — для горизонтальных фото (обрезаются в квадрат, а не в вертикальный кадр)
+    // pos — какую часть фото показывать, если обрезается ("center", "left", "30% 20%" и т.п.)
     { src: "photos/photo1.jpg", caption: "мы 🤍" },
+    { src: "photos/photo5.jpg", caption: "кино, попкорн и ты 🍿" },
     { src: "photos/photo2.jpg", caption: "любимый момент" },
+    { src: "photos/photo7.jpg", caption: "лучшие места в зале", wide: true },
     { src: "photos/photo3.jpg", caption: "моя голова — твоё плечо" },
+    { src: "photos/photo8.jpg", caption: "поцелуйчик в кепку 😚" },
+    { src: "photos/photo6.jpg", caption: "надутые щёчки 🐹", wide: true },
     { src: "photos/photo4.jpg", caption: "ношу тебя на руках (почти)" },
   ],
 

@@ -106,11 +106,12 @@
   const tilts = [-4, 3, -2, 5, -5, 2];
   const cards = C.photos.map((p, i) => {
     const f = document.createElement("figure");
-    f.className = "polaroid";
-    f.innerHTML = `<img alt="" loading="lazy" /><figcaption></figcaption>`;
+    f.className = "polaroid" + (p.wide ? " wide" : "");
+    f.innerHTML = `<img alt="" /><figcaption></figcaption>`;
     f.querySelector("img").src = p.src;
     f.querySelector("img").alt = p.caption || "Наше фото";
     f.querySelector("figcaption").textContent = p.caption || "";
+    if (p.pos) f.querySelector("img").style.objectPosition = p.pos;
     f.dataset.tilt = tilts[i % tilts.length];
     stack.appendChild(f);
     return f;
@@ -119,8 +120,11 @@
   function layout() {
     order.forEach((c, i) => {
       c.style.zIndex = order.length - i;
-      c.style.transform = `rotate(${c.dataset.tilt}deg) translateY(${i * 4}px)`;
+      c.style.transform = `rotate(${c.dataset.tilt}deg) translateY(${Math.min(i, 3) * 4}px)`;
+      c.style.visibility = i < 4 ? "" : "hidden";
     });
+    const n = cards.indexOf(order[0]) + 1;
+    $("#stack-count").textContent = `Фото ${n} из ${cards.length}. Нажми, чтобы листать`;
   }
   layout();
   let flying = false;

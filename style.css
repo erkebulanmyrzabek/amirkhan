@@ -252,6 +252,9 @@ button, .btn { -webkit-user-select: none; user-select: none; -webkit-touch-callo
   user-select: none;
 }
 .stack .polaroid img { pointer-events: none; }
+.stack .polaroid.wide { display: flex; flex-direction: column; padding-bottom: 12px; }
+.stack .polaroid.wide img { aspect-ratio: 1 / 1; }
+.stack .polaroid.wide figcaption { position: static; flex: 1; display: grid; place-items: center; }
 .stack .polaroid.fly { transform: translateX(130%) rotate(25deg) !important; opacity: 0; }
 .stack-count { font-size: 14px; color: var(--ink-soft); margin: 14px 0 0; }
 
