@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Назлы, тебе письмо 💌</title>
+  <meta name="description" content="Маленький сюрприз для тебя" />
+  <meta property="og:title" content="Назлы, тебе письмо 💌" />
+  <meta property="og:description" content="Открой, когда будет минутка" />
+  <meta property="og:image" content="/photos/photo3.jpg" />
+  <meta name="theme-color" content="#ffe9ee" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💌</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Pangolin&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="app">
+
+    <!-- 1. Конверт -->
+    <section class="scene is-active" id="s-envelope" aria-label="Письмо">
+      <p class="hand big" id="env-title"></p>
+      <button class="envelope" id="envelope" aria-label="Открыть письмо">
+        <span class="env-back"></span>
+        <span class="env-letter"><span class="hand">для тебя</span></span>
+        <span class="env-front"></span>
+        <span class="env-flap"></span>
+        <span class="env-seal">❤</span>
+      </button>
+      <p class="hint">нажми на конверт</p>
+    </section>
+
+    <!-- 2. Письмо -->
+    <section class="scene" id="s-letter" aria-label="Письмо">
+      <article class="paper">
+        <span class="tape tape-l"></span>
+        <h1 class="hand" id="letter-hi"></h1>
+        <div id="letter-body"></div>
+        <p class="days" id="days" hidden></p>
+        <p class="sign hand" id="letter-sign"></p>
+      </article>
+      <button class="btn btn-main" data-go="s-quiz">Начать тест</button>
+    </section>
+
+    <!-- 3. Викторина -->
+    <section class="scene" id="s-quiz" aria-label="Викторина">
+      <div class="progress" id="progress" aria-hidden="true"></div>
+      <article class="paper quiz-card" id="quiz-card">
+        <span class="tape tape-r"></span>
+        <p class="q-count" id="q-count"></p>
+        <h2 class="hand" id="q-text"></h2>
+        <div class="options" id="q-options"></div>
+        <p class="feedback" id="q-feedback" role="status" aria-live="polite"></p>
+      </article>
+    </section>
+
+    <!-- 4. Фото -->
+    <section class="scene" id="s-photos" aria-label="Наши фото">
+      <h2 class="hand big">Ты знаешь нас на 100%</h2>
+      <p class="sub">А вот немного нас. Листай фотографии</p>
+      <div class="stack" id="stack"></div>
+      <button class="btn btn-main" id="to-question" data-go="s-question">У меня к тебе вопрос…</button>
+    </section>
+
+    <!-- 5. Главный вопрос -->
+    <section class="scene" id="s-question" aria-label="Вопрос">
+      <figure class="polaroid polaroid-q">
+        <span class="tape tape-c"></span>
+        <img id="q-photo" alt="Мы вдвоём" />
+      </figure>
+      <h1 class="hand big" id="big-q"></h1>
+      <div class="answer-zone" id="answer-zone">
+        <button class="btn btn-yes" id="btn-yes">Да</button>
+        <button class="btn btn-no" id="btn-no">Нет</button>
+      </div>
+    </section>
+
+    <!-- 6. Выбор -->
+    <section class="scene" id="s-choose" aria-label="Выбор">
+      <h2 class="hand big">Ураааа! 🥳</h2>
+      <p class="sub">Я знал, что ты согласишься. Выбери, чем займёмся (можно несколько)</p>
+      <div class="activities" id="activities"></div>
+      <button class="btn btn-main" id="to-ticket" disabled>Готово</button>
+    </section>
+
+    <!-- 7. Билет -->
+    <section class="scene" id="s-ticket" aria-label="Приглашение">
+      <div class="ticket" id="ticket">
+        <div class="ticket-top">
+          <p class="hand t-title">Приглашение на свидание</p>
+          <p class="t-names" id="t-names"></p>
+        </div>
+        <dl class="t-rows">
+          <div><dt>Когда</dt><dd id="t-day"></dd></div>
+          <div><dt>Во сколько</dt><dd id="t-time"></dd></div>
+          <div><dt>Что делаем</dt><dd id="t-what"></dd></div>
+        </dl>
+        <p class="t-note hand" id="t-note"></p>
+        <div class="ticket-stub">
+          <span>Действует на одно свидание</span>
+          <span class="stub-heart">♥</span>
+        </div>
+      </div>
+      <a class="btn btn-main" id="send" target="_blank" rel="noopener">Отправить ответ</a>
+      <p class="hint">или сделай скриншот 📸</p>
+    </section>
+
+  </main>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
